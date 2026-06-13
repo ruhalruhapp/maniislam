@@ -2,20 +2,28 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Topics from '@/components/Topics';
 import AgeLevels from '@/components/AgeLevels';
-import Features from '@/components/Features';
+import Story from '@/components/Story';
+import Activities from '@/components/Activities';
+import Parents from '@/components/Parents';
+import BigCta from '@/components/BigCta';
 import Footer from '@/components/Footer';
+import Confetti from '@/components/Confetti';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main>
+    <>
+      <Confetti />
+      <main id="top">
+        <Navbar />
         <Hero />
         <Topics />
         <AgeLevels />
-        <Features />
+        <Story />
+        <Activities />
+        <Parents />
+        <BigCta />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

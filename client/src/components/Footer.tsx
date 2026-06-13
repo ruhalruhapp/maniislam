@@ -1,63 +1,31 @@
-const FOOTER_LINKS = [
-  { label: 'Privacy Policy', href: '#' },
-  { label: 'Terms of Use', href: '#' },
-  { label: 'Contact Us', href: '#' },
-  { label: 'About', href: '#' },
-  { label: 'Donate', href: '#' },
+const LINKS = [
+  { label: '👨‍👩‍👧 For Parents', href: '#' },
+  { label: '🛡️ Privacy',       href: '#' },
+  { label: '📜 Terms',         href: '#' },
+  { label: '💌 Contact',       href: '#' },
+  { label: '💚 Donate',        href: '#' },
+  { label: '🌟 About',         href: '#' },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-emerald-900 text-white py-12 md:py-16">
-      <div className="container mx-auto px-4">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 pb-8 border-b border-emerald-700">
-          {/* Brand */}
-          <div>
-            <h3 className="heading-md text-white mb-2">ABC of Islam</h3>
-            <p className="text-emerald-100 text-sm">
-              Made with ♥ for Muslim children everywhere
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-emerald-100 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h4 className="font-semibold text-white mb-4">Support</h4>
-            <p className="text-emerald-100 text-sm mb-3">
-              Have questions? We're here to help!
-            </p>
-            <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-              Get in Touch
-            </button>
-          </div>
+    <footer className="kid-footer">
+      <div className="kid-footer__inner">
+        <div className="kid-footer__brand">
+          <span className="kid-logo__bubble" aria-hidden="true">
+            <span className="kid-logo__bubble-emoji">🌙</span>
+          </span>
+          <strong>ABC of Islam</strong>
+          <p>A big, happy garden of stories for Muslim kids everywhere. 💚</p>
         </div>
-
-        {/* Bottom Footer */}
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-emerald-100 text-sm text-center md:text-left mb-4 md:mb-0">
-            Built on Next.js 14 · Supabase · TypeScript · Free Forever
-          </p>
-          <p className="text-emerald-100 text-sm">
-            © 2026 ABC of Islam. All rights reserved.
-          </p>
+        <div className="kid-footer__cols">
+          {LINKS.map(l => (
+            <a key={l.label} href={l.href}>{l.label}</a>
+          ))}
         </div>
+        <p className="kid-footer__love">
+          Made with <span className="kid-heart">♥</span> for little Muslims everywhere.
+        </p>
       </div>
     </footer>
   );
